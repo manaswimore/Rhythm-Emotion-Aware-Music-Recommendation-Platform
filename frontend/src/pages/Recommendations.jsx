@@ -305,6 +305,9 @@ export default function Recommendations() {
   const [currentlyPlaying, setCurrentlyPlaying] =
     useState(null);
 
+  const [currentSong, setCurrentSong] =
+    useState(null);
+
 
   /* -------------------------------------------------------
      EMOTION
@@ -463,6 +466,8 @@ export default function Recommendations() {
         new Audio(
           song.preview_url
         );
+
+      setCurrentSong(song);
 
 
       audioRef.current =
@@ -1070,6 +1075,45 @@ export default function Recommendations() {
           )}
 
       </div>
+
+      <aside className="rhythm-player-dock" aria-label="Music player">
+        {currentSong ? (
+          <>
+            {currentSong.album_art ? (
+              <img
+                className="rhythm-player-art"
+                src={currentSong.album_art}
+                alt=""
+              />
+            ) : (
+              <div className="rhythm-player-art" aria-hidden="true" />
+            )}
+            <div className="rhythm-player-meta">
+              <strong>{currentSong.title}</strong>
+              <span>{currentSong.artist}</span>
+            </div>
+            <span className="rhythm-player-state">
+              {currentlyPlaying === currentSong.id ? "NOW PLAYING" : "PAUSED"}
+            </span>
+            <button
+              type="button"
+              className="rhythm-player-toggle"
+              onClick={() => handlePlay(currentSong)}
+              aria-label={currentlyPlaying === currentSong.id ? "Pause song" : "Play song"}
+            >
+              {currentlyPlaying === currentSong.id ? (
+                <Pause size={17} fill="currentColor" />
+              ) : (
+                <Play size={17} fill="currentColor" />
+              )}
+            </button>
+          </>
+        ) : (
+          <span className="rhythm-player-idle">
+            Your soundtrack will appear here when you play a song.
+          </span>
+        )}
+      </aside>
 
     </main>
   );
