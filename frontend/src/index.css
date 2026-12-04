@@ -1560,3 +1560,126 @@ input {
     max-width: 270px;
   }
 }
+
+
+/* =========================================================
+   RHYTHM CINEMATIC PURPLE THEME
+   Inspired by the supplied floral music-player reference.
+========================================================= */
+:root {
+  color-scheme: dark;
+  --rh-bg: #09060f;
+  --rh-panel: rgba(25, 15, 37, .82);
+  --rh-panel-strong: #21132f;
+  --rh-line: rgba(230, 207, 255, .14);
+  --rh-text: #fbf5ff;
+  --rh-muted: #b6a6c4;
+  --rh-violet: #8e43e8;
+  --rh-pink: #ed5cae;
+}
+body { background: var(--rh-bg); color: var(--rh-text); }
+.rhythm-brand, .rhythm-brand-name { color: #fff !important; }
+.rhythm-brand-symbol { background: linear-gradient(135deg,#8e43e8,#e45cae) !important; color:#fff !important; border:0 !important; }
+.auth-page, .camera-page, .recommendations-page {
+  color:var(--rh-text) !important;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(143,48,163,.26), transparent 34%),
+    radial-gradient(ellipse at 10% 90%, rgba(80,35,180,.28), transparent 38%),
+    linear-gradient(135deg,#08060d 0%,#10091b 52%,#090611 100%) !important;
+}
+.auth-card, .camera-card, .mood-hero, .song-card {
+  color:var(--rh-text) !important;
+  background:rgba(25,16,36,.82) !important;
+  border:1px solid var(--rh-line) !important;
+  box-shadow:0 18px 60px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.035) !important;
+  backdrop-filter:blur(18px);
+}
+.auth-heading h1, .camera-intro h1, .mood-hero h1,
+.section-heading h2, .song-info h3, .camera-control-text strong,
+.recommendation-loading h2 { color:#fff !important; }
+.auth-heading p, .auth-footer, .camera-description, .mood-hero-text>p:last-child,
+.section-heading p, .song-info p, .camera-control-text span { color:var(--rh-muted) !important; }
+.auth-content input { color:#fff !important; background:#130d1d !important; border-color:var(--rh-line) !important; }
+.auth-content input:focus { border-color:#b17aff !important; box-shadow:0 0 0 3px rgba(159,94,238,.16) !important; }
+.auth-content button, .capture-button, .recommendation-error-actions button,
+.recommendation-empty button { background:linear-gradient(110deg,#7135d1,#c04bba) !important; color:#fff !important; border:0 !important; }
+.auth-content button:hover, .capture-button:hover:not(:disabled) { filter:brightness(1.12); }
+.auth-footer a { color:#d69cff !important; }
+.auth-error { background:rgba(180,55,90,.16) !important; color:#ffb8ca !important; }
+.camera-header, .recommendations-header {
+  background:rgba(9,6,15,.68) !important;
+  border-bottom:1px solid var(--rh-line) !important;
+  backdrop-filter:blur(18px);
+}
+.camera-logout, .recommendation-logout, .new-mood-button {
+  background:rgba(255,255,255,.06) !important;
+  border:1px solid var(--rh-line) !important;
+  color:#f7eaff !important;
+}
+.camera-card { overflow:hidden; }
+.camera-preview, .camera-status { background:#100a19 !important; }
+.camera-controls { background:rgba(23,14,33,.96); }
+.camera-control-text strong { color:#fff !important; }
+.camera-privacy { color:#9f8cab !important; }
+.camera-eyebrow, .recommendation-eyebrow { color:#e78bd1 !important; }
+.mood-hero {
+  position:relative; overflow:hidden; min-height:290px !important;
+  background:
+    radial-gradient(ellipse at 78% 30%,rgba(238,75,173,.30),transparent 28%),
+    radial-gradient(ellipse at 90% 90%,rgba(126,61,220,.34),transparent 42%),
+    linear-gradient(115deg,rgba(24,12,36,.98),rgba(48,18,63,.88)) !important;
+}
+.mood-hero:after {
+  content:"✿"; position:absolute; right:7%; top:-68px;
+  font-size:310px; line-height:1; color:rgba(244,116,196,.12);
+  text-shadow:0 0 70px rgba(207,76,197,.22); pointer-events:none;
+  transform:rotate(-18deg);
+}
+.mood-hero-text, .mood-confidence { position:relative; z-index:1; }
+.mood-hero h1 { font-size:clamp(38px,5vw,58px) !important; letter-spacing:-2px !important; }
+.mood-hero h1 span { color:#f18acb !important; }
+.mood-confidence { background:rgba(8,5,14,.38) !important; border:1px solid var(--rh-line) !important; }
+.mood-confidence strong { color:#fff !important; }
+.mood-confidence span { color:#c7b5d4 !important; }
+.recommendations-container { padding-bottom:120px !important; }
+.song-card:hover { border-color:rgba(214,145,255,.5) !important; box-shadow:0 12px 35px rgba(0,0,0,.3) !important; }
+.song-art, .song-art-placeholder { background:#29163a !important; color:#e8b6ff !important; }
+.song-info span { color:#c49bd6 !important; }
+.song-like { color:#bca9c9 !important; }
+.song-like:hover, .song-like.liked { color:#ff79bd !important; background:rgba(255,255,255,.07) !important; }
+.section-count { background:rgba(178,115,235,.15) !important; color:#e7c5ff !important; }
+.recommendation-loading p, .recommendation-error p { color:var(--rh-muted) !important; }
+.recommendation-spinner { border-color:rgba(255,255,255,.15) !important; border-top-color:#d88cff !important; }
+.rhythm-player-dock {
+  position:fixed; z-index:30; left:50%; bottom:18px; transform:translateX(-50%);
+  width:min(920px,calc(100% - 36px)); min-height:68px; padding:10px 18px;
+  display:flex; align-items:center; gap:16px;
+  border:1px solid rgba(255,255,255,.55); border-radius:999px;
+  color:#21132f; background:rgba(255,250,255,.94);
+  box-shadow:0 16px 60px rgba(0,0,0,.45); backdrop-filter:blur(20px);
+}
+.rhythm-player-art { width:46px;height:46px;flex:0 0 46px;border-radius:50%;object-fit:cover;background:#4c2864; }
+.rhythm-player-meta { min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
+.rhythm-player-meta strong { overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:#24152e; }
+.rhythm-player-meta span { overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;color:#7c6c84; }
+.rhythm-player-state { color:#6e37ce; font-size:11px; white-space:nowrap; }
+.rhythm-player-toggle { width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;background:#7139d2;color:#fff;cursor:pointer; }
+.rhythm-player-idle { font-size:12px;color:#74647e; }
+@media(max-width:700px) {
+  .auth-page { padding:18px !important; }
+  .auth-card { padding:30px 23px !important; }
+  .camera-header,.recommendations-header { padding:0 18px !important; }
+  .recommendations-container { width:calc(100% - 28px) !important; padding-top:28px !important; }
+  .mood-hero { padding:26px 22px !important; flex-direction:column;align-items:flex-start; }
+  .mood-hero:after { right:-10px;top:5px;font-size:190px; }
+  .mood-confidence { min-width:0;width:100%; }
+  .featured-song-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .song-card-featured .song-art { height:130px !important; }
+  .song-grid { grid-template-columns:1fr !important; }
+  .rhythm-player-dock { bottom:10px; width:calc(100% - 20px); padding:8px 12px; min-height:60px; }
+  .rhythm-player-art { width:40px;height:40px;flex-basis:40px; }
+  .rhythm-player-state { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
