@@ -36,11 +36,12 @@ export default function Login() {
         password: form.password,
       });
 
-      localStorage.setItem(
-        "rhythm_token",
-        response.data.token
-      );
+      if (!response.data?.token || !response.data?.user) {
+        setError("The server returned an invalid login response. Please try again.");
+        return;
+      }
 
+      localStorage.setItem("rhythm_token", response.data.token);
       localStorage.setItem(
         "rhythm_user",
         JSON.stringify(response.data.user)
@@ -48,11 +49,29 @@ export default function Login() {
 
       navigate("/camera");
     } catch (err) {
-      const message =
+      const status = err.response?.status;
+      const serverMessage =
         err.response?.data?.message ||
-        "Unable to login. Please try again.";
+        err.response?.data?.error ||
+        err.response?.data?.msg;
 
-      setError(message);
+      // Keep authentication failures consistent and avoid revealing
+      // whether an email address is registered.
+      if (status === 401) {
+        setError("Invalid email or password.");
+      } else if (status === 400) {
+        setError(serverMessage || "Please check your email and password.");
+      } else if (status >= 500) {
+        setError("The login service is temporarily unavailable. Please try again later.");
+      } else if (!err.response) {
+        setError(
+          err.code === "ECONNABORTED"
+            ? "The login request timed out. Please try again."
+            : "Unable to connect to the login service. Check your connection and try again."
+        );
+      } else {
+        setError(serverMessage || "Unable to login. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
@@ -91,7 +110,7 @@ export default function Login() {
         />
 
         {error && (
-          <p className="auth-error">
+          <p className="auth-error" role="alert">
             {error}
           </p>
         )}
